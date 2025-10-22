@@ -1,0 +1,28 @@
+#!/bin/bash
+
+check_repostory() {
+read -p "Enter repository you want to clone: " repo
+
+# Validate input
+if [ -z $repo ]; then
+     echo "❌ Error: Repository URL not provided."
+     echo "Usage: clone_if_not_exists <repo_url>"
+     exit 1
+fi
+
+# Extract folder name from repo URL (e.g., repo.git → repo)
+repo_name=$(basename $repo .git)
+
+# Check if the folder exists already
+if [ -d "$repo_name" ]; then
+      echo "📁 The folder '$repo_name' already exists. Skipping clone."
+    else
+        echo "🔄 Cloning '$repo' into '$repo_name'"
+        git clone $repo || {
+            echo "❌ Failed to clone repository."
+            exit 1
+        }
+        echo "Clone completed"
+fi
+}
+check_repostory
